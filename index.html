@@ -9,40 +9,15 @@
 <meta property="og:title" content="Lava Mais Service · Estética em Estofados">
 <meta property="og:description" content="Sofá sujo? Calma que a gente salva! Higienização a domicílio em Ribeirão Preto e região.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="imagens/cristiano.jpg">
+<meta property="og:url" content="https://victoriadicarlo2020-lab.github.io/site-lava-mais/">
+<meta property="og:image" content="https://victoriadicarlo2020-lab.github.io/site-lava-mais/imagens/cristiano.jpg">
+<link rel="canonical" href="https://victoriadicarlo2020-lab.github.io/site-lava-mais/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230EA5E9'/%3E%3Cstop offset='1' stop-color='%230369A1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4C32 4 10 28 10 42a22 22 0 0 0 44 0C54 28 32 4 32 4Z' fill='url(%23g)'/%3E%3Cpath d='M16 44c5-4 10-4 16 0s11 4 16 0' stroke='%2316A34A' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <!-- Fontes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Tailwind CSS (Play CDN) -->
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          brand: { DEFAULT: '#0284C7', dark: '#0066CC', deep: '#0369A1', ice: '#F0F9FF' },
-          zap:   { DEFAULT: '#16A34A', dark: '#15803D', light: '#22C55E' },
-          navy:  '#0F172A'
-        },
-        fontFamily: {
-          display: ['Nunito', 'system-ui', 'sans-serif'],
-          sans: ['Inter', 'system-ui', 'sans-serif']
-        },
-        boxShadow: {
-          soft: '0 10px 30px -10px rgba(2,132,199,.25)',
-          cta:  '0 12px 24px -8px rgba(22,163,74,.55)'
-        }
-      }
-    }
-  }
-</script>
-
-<!-- Ícones Lucide -->
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
 <style>
   body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -115,6 +90,9 @@
     .bubble, .wave-hand, .animate-ping { animation: none !important; }
   }
 </style>
+
+<!-- CSS do site (Tailwind compilado — veja o README para gerar de novo) -->
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-white text-slate-700 antialiased">
 
@@ -160,6 +138,7 @@
     <ul class="hidden lg:flex items-center gap-7 font-semibold text-[15px] text-slate-600">
       <li><a href="#inicio" class="hover:text-brand transition">Início</a></li>
       <li><a href="#servicos" class="hover:text-brand transition">O que lavamos</a></li>
+      <li class="hidden xl:list-item"><a href="#orcamento" class="hover:text-brand transition">Orçamento</a></li>
       <li><a href="#empresas" class="hover:text-brand transition">Para Empresas</a></li>
       <li><a href="#como-funciona" class="hover:text-brand transition">Como Funciona</a></li>
       <li><a href="#duvidas" class="hover:text-brand transition">Dúvidas</a></li>
@@ -168,10 +147,10 @@
     <div class="flex items-center gap-2">
       <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener"
          class="btn-zap hidden sm:inline-flex px-5 py-3 text-sm">
-        <i data-lucide="message-circle" class="w-4 h-4"></i> PEDIR ORÇAMENTO
+        <svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> PEDIR ORÇAMENTO
       </a>
       <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-sky-50" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-        <i data-lucide="menu" class="w-6 h-6"></i>
+        <svg class="lucide lucide-menu w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       </button>
     </div>
   </nav>
@@ -181,12 +160,14 @@
     <ul class="px-4 py-3 flex flex-col font-semibold text-slate-700">
       <li><a href="#inicio" class="block py-3 border-b border-slate-100">Início</a></li>
       <li><a href="#servicos" class="block py-3 border-b border-slate-100">O que lavamos</a></li>
+      <li><a href="#orcamento" class="block py-3 border-b border-slate-100">Orçamento</a></li>
       <li><a href="#empresas" class="block py-3 border-b border-slate-100">Para Empresas</a></li>
       <li><a href="#como-funciona" class="block py-3 border-b border-slate-100">Como Funciona</a></li>
+      <li><a href="#sobre" class="block py-3 border-b border-slate-100">Sobre nós</a></li>
       <li><a href="#duvidas" class="block py-3">Dúvidas</a></li>
       <li class="pt-2 pb-1">
         <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener" class="btn-zap w-full py-3.5 text-sm">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> PEDIR ORÇAMENTO
+          <svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> PEDIR ORÇAMENTO
         </a>
       </li>
     </ul>
@@ -220,10 +201,10 @@
       </p>
 
       <ul class="mt-7 grid gap-3 text-[15px] sm:text-base font-medium">
-        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>Tchau para 99,9% dos ácaros, fungos e bactérias</li>
-        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>Adeus manchas difíceis e odores (até de pets!)</li>
-        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>Secagem rápida de 4 a 6 horas</li>
-        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>Produtos seguros para crianças e animais</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Tchau para 99,9% dos ácaros, fungos e bactérias</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Adeus manchas difíceis e odores (até de pets!)</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Secagem rápida de 4 a 6 horas</li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid place-items-center w-6 h-6 rounded-full bg-zap shrink-0"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Produtos seguros para crianças e animais</li>
       </ul>
 
       <div class="mt-9 flex">
@@ -238,12 +219,13 @@
     <!-- Coluna direita: foto do especialista -->
     <div class="reveal relative mx-auto w-full max-w-md lg:max-w-[460px]">
       <div class="photo-frame shadow-2xl shadow-sky-900/40">
-        <!-- SUBSTITUA O SRC ABAIXO PELO LINK DA FOTO DO SEU TIO -->
-        <!-- (já está usando a foto real do Cristiano, salva em imagens/cristiano.jpg. Para trocar, basta mudar o caminho/link no src abaixo) -->
-        <img src="imagens/cristiano.jpg"
-             alt="Cristiano, especialista da Lava Mais Service, sorrindo e segurando o bocal da extratora de limpeza"
-             width="1199" height="1312" fetchpriority="high"
-             class="w-full aspect-[4/4.6] object-cover object-[50%_20%] rounded-[1.5rem]">
+        <picture>
+             <source srcset="imagens/cristiano.webp" type="image/webp">
+             <img src="imagens/cristiano.jpg"
+                  alt="Cristiano, especialista da Lava Mais Service, sorrindo e segurando o bocal da extratora de limpeza"
+                  width="920" height="1007" fetchpriority="high"
+                  class="w-full aspect-[4/4.6] object-cover object-[50%_20%] rounded-[1.5rem]">
+           </picture>
       </div>
 
       <!-- Selo divertido -->
@@ -273,19 +255,19 @@
   <div class="max-w-7xl mx-auto px-4 py-12 md:py-14">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div class="reveal flex gap-4 p-6 rounded-2xl bg-brand-ice border border-sky-100">
-        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><i data-lucide="shield-check" class="w-6 h-6"></i></span>
+        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><svg class="lucide lucide-shield-check w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <div><h3 class="font-extrabold text-navy text-lg">100% Seguro</h3><p class="text-sm mt-1 leading-relaxed">Produtos certificados pela Anvisa, seguros para bebês e pets</p></div>
       </div>
       <div class="reveal flex gap-4 p-6 rounded-2xl bg-brand-ice border border-sky-100">
-        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><i data-lucide="timer" class="w-6 h-6"></i></span>
+        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><svg class="lucide lucide-timer w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>
         <div><h3 class="font-extrabold text-navy text-lg">Secagem Rápida</h3><p class="text-sm mt-1 leading-relaxed">Em média de 4 a 6 horas seu estofado já está pronto para uso</p></div>
       </div>
       <div class="reveal flex gap-4 p-6 rounded-2xl bg-brand-ice border border-sky-100">
-        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><i data-lucide="home" class="w-6 h-6"></i></span>
+        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><svg class="lucide lucide-home w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
         <div><h3 class="font-extrabold text-navy text-lg">Sem Bagunça</h3><p class="text-sm mt-1 leading-relaxed">Limpeza feita na sua casa com proteção total do ambiente</p></div>
       </div>
       <div class="reveal flex gap-4 p-6 rounded-2xl bg-brand-ice border border-sky-100">
-        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><i data-lucide="sparkles" class="w-6 h-6"></i></span>
+        <span class="grid place-items-center w-12 h-12 rounded-xl bg-brand text-white shrink-0"><svg class="lucide lucide-sparkles w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
         <div><h3 class="font-extrabold text-navy text-lg">Limpeza Profunda</h3><p class="text-sm mt-1 leading-relaxed">Extração profissional que tira a sujeira lá de dentro</p></div>
       </div>
     </div>
@@ -315,11 +297,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Limpeza de Sofás</h3>
           <p class="mt-2 text-[15px]">Pipoca, café, suco e aquele cochilo de domingo: o sofá aguenta tudo. Agora é a vez dele ganhar um carinho.</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Tira manchas do dia a dia, suor e acidentes</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Elimina ácaros e odores</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Revitaliza a cor e a maciez do tecido</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Tira manchas do dia a dia, suor e acidentes</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Elimina ácaros e odores</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Revitaliza a cor e a maciez do tecido</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Limpeza%20de%20Sof%C3%A1!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Limpeza%20de%20Sof%C3%A1!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -333,11 +315,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Higienização de Colchões</h3>
           <p class="mt-2 text-[15px]">Você passa um terço da vida em cima dele. Bora tirar os inquilinos invisíveis de lá?</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Elimina ácaros invisíveis que causam alergia</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Remove manchas e cheiro de suor</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Ideal para dormir leve e respirar bem</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Elimina ácaros invisíveis que causam alergia</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Remove manchas e cheiro de suor</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Ideal para dormir leve e respirar bem</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Higieniza%C3%A7%C3%A3o%20de%20Colch%C3%A3o!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Higieniza%C3%A7%C3%A3o%20de%20Colch%C3%A3o!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -351,11 +333,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Carrinhos de Bebê e Bebê Conforto</h3>
           <p class="mt-2 text-[15px]">Leite, papinha, biscoito esmagado… a gente conhece bem. Limpeza com todo o cuidado que o pequeno merece.</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Higienização delicada e profunda</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Produtos hipoalergênicos e 100% seguros</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Proteção total para a saúde do seu bebê</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Higienização delicada e profunda</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Produtos hipoalergênicos e 100% seguros</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Proteção total para a saúde do seu bebê</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Carrinho%20de%20Beb%C3%AA%20%2F%20Beb%C3%AA%20Conforto!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Carrinho%20de%20Beb%C3%AA%20%2F%20Beb%C3%AA%20Conforto!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -369,11 +351,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Poltronas, Cadeiras e Tapetes</h3>
           <p class="mt-2 text-[15px]">Aquela poltrona favorita e as cadeiras da sala de jantar também querem brilhar na próxima visita.</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Limpeza completa para sala de jantar e estar</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Remove pelos de pets e poeira acumulada</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Cores vivas de volta</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Limpeza completa para sala de jantar e estar</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Remove pelos de pets e poeira acumulada</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Cores vivas de volta</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Poltronas%2C%20Cadeiras%20ou%20Tapetes!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Poltronas%2C%20Cadeiras%20ou%20Tapetes!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -387,11 +369,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Impermeabilização de Estofados</h3>
           <p class="mt-2 text-[15px]">Para quem tem criança, pet ou mão boba com taça de vinho. Um escudo que você nem percebe que está lá.</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Derramou líquido? Não absorve!</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Protege contra manchas permanentes</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Mantém o toque original do tecido</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Derramou líquido? Não absorve!</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Protege contra manchas permanentes</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Mantém o toque original do tecido</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Impermeabiliza%C3%A7%C3%A3o%20de%20Estofados!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Impermeabiliza%C3%A7%C3%A3o%20de%20Estofados!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -405,11 +387,11 @@
           <h3 class="text-2xl font-extrabold text-navy">Estofados Automotivos</h3>
           <p class="mt-2 text-[15px]">Lanche no trânsito, cachorro no banco de trás, criança voltando da escola… seu carro merece um respiro.</p>
           <ul class="mt-4 space-y-2 text-[15px] flex-1">
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Bancos, teto e carpetes higienizados</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Remove manchas e cheiro de fechado</li>
-            <li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-zap shrink-0 mt-0.5"></i>Sensação de carro novo de novo</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Bancos, teto e carpetes higienizados</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Remove manchas e cheiro de fechado</li>
+            <li class="flex gap-2.5"><svg class="lucide lucide-check-circle-2 w-5 h-5 text-zap shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Sensação de carro novo de novo</li>
           </ul>
-          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Estofados%20Automotivos!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> ORÇAMENTO RÁPIDO</a>
+          <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Estofados%20Automotivos!" target="_blank" rel="noopener" class="btn-zap mt-6 py-3.5 text-sm"><svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ORÇAMENTO RÁPIDO</a>
         </div>
       </article>
 
@@ -423,7 +405,7 @@
 <section id="orcamento" class="bg-white py-20 md:py-24">
   <div class="max-w-6xl mx-auto px-4">
     <div class="reveal text-center max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-2 text-brand font-bold uppercase tracking-widest text-xs bg-brand-ice px-4 py-1.5 rounded-full"><i data-lucide="timer" class="w-4 h-4"></i> Rapidinho</span>
+      <span class="inline-flex items-center gap-2 text-brand font-bold uppercase tracking-widest text-xs bg-brand-ice px-4 py-1.5 rounded-full"><svg class="lucide lucide-timer w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> Rapidinho</span>
       <h2 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-black text-navy leading-tight">Monte seu Orçamento em <span class="text-zap">10 Segundos</span> ⏱️</h2>
       <p class="mt-4 text-lg">Toca no que você quer deixar limpinho, escolhe a quantidade e pronto: a mensagem chega montadinha no nosso WhatsApp.</p>
     </div>
@@ -435,7 +417,7 @@
           <div id="opcoes" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Sofá 2 lugares">
             <input type="checkbox" value="Sofá 2 lugares">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🛋️</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Sofá 2 lugares</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Sofá 2 lugares">−</button>
@@ -445,7 +427,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Sofá 3 lugares">
             <input type="checkbox" value="Sofá 3 lugares">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🛋️</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Sofá 3 lugares</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Sofá 3 lugares">−</button>
@@ -455,7 +437,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Sofá Retrátil">
             <input type="checkbox" value="Sofá Retrátil">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🛋️</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Sofá Retrátil</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Sofá Retrátil">−</button>
@@ -465,7 +447,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Colchão Solteiro">
             <input type="checkbox" value="Colchão Solteiro">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🛏️</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Colchão Solteiro</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Colchão Solteiro">−</button>
@@ -475,7 +457,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Colchão Casal">
             <input type="checkbox" value="Colchão Casal">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🛏️</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Colchão Casal</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Colchão Casal">−</button>
@@ -485,7 +467,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Poltrona / Cadeira">
             <input type="checkbox" value="Poltrona / Cadeira">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🪑</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Poltrona / Cadeira</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Poltrona / Cadeira">−</button>
@@ -495,7 +477,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Tapete">
             <input type="checkbox" value="Tapete">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🧶</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Tapete</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Tapete">−</button>
@@ -505,7 +487,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Carrinho de Bebê">
             <input type="checkbox" value="Carrinho de Bebê">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">👶</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Carrinho de Bebê</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Carrinho de Bebê">−</button>
@@ -515,7 +497,7 @@
           </label>
           <label class="opt relative flex flex-col justify-between gap-3 rounded-2xl border-2 border-sky-100 bg-white p-4 min-h-[118px]" data-item="Bancos de Carro">
             <input type="checkbox" value="Bancos de Carro">
-            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><i data-lucide="check" class="w-4 h-4"></i></span>
+            <span class="tick absolute top-3 right-3 grid place-items-center w-6 h-6 rounded-full bg-zap text-white"><svg class="lucide lucide-check w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
             <span><span class="text-3xl leading-none" aria-hidden="true">🚗</span><span class="block mt-2 font-display font-extrabold text-navy leading-tight">Bancos de Carro</span></span>
             <span class="qty items-center gap-2 self-start bg-white rounded-full border border-green-200 p-1">
               <button type="button" class="q-minus grid place-items-center w-7 h-7 rounded-full bg-green-100 text-zap-dark font-black" aria-label="Diminuir quantidade de Bancos de Carro">−</button>
@@ -541,7 +523,7 @@
 
       <!-- Resumo -->
       <aside class="lg:sticky lg:top-24 rounded-3xl bg-navy text-white p-6 shadow-2xl shadow-sky-900/20">
-        <p class="font-display font-extrabold text-lg flex items-center gap-2"><i data-lucide="clipboard-list" class="w-5 h-5 text-sky-300"></i> Seu pedido</p>
+        <p class="font-display font-extrabold text-lg flex items-center gap-2"><svg class="lucide lucide-clipboard-list w-5 h-5 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Seu pedido</p>
         <ul id="resumo" class="mt-4 space-y-2 text-sm min-h-[72px]" aria-live="polite">
           <li class="text-slate-400">Nada escolhido ainda. Toca nos itens ao lado 👈</li>
         </ul>
@@ -568,28 +550,28 @@
 
   <div class="relative max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
     <div class="reveal">
-      <span class="inline-flex items-center gap-2 text-sky-300 font-bold uppercase tracking-widest text-xs"><i data-lucide="briefcase" class="w-4 h-4"></i> Para Empresas</span>
+      <span class="inline-flex items-center gap-2 text-sky-300 font-bold uppercase tracking-widest text-xs"><svg class="lucide lucide-briefcase w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg> Para Empresas</span>
       <h2 class="mt-4 text-3xl sm:text-4xl md:text-[2.75rem] font-black leading-tight">Seu escritório, clínica ou consultório também merece <span class="text-sky-300">estofados impecáveis</span></h2>
       <p class="mt-5 text-lg text-slate-300 leading-relaxed">
         A primeira impressão conta muito: o cliente senta na sua recepção antes de conhecer o seu trabalho. Por isso a gente atende em horários flexíveis, inclusive à noite e aos finais de semana, para deixar tudo limpinho <strong class="text-white">sem atrapalhar o seu expediente</strong>.
       </p>
       <ul class="mt-6 space-y-2.5 text-slate-200">
-        <li class="flex gap-3"><i data-lucide="calendar-clock" class="w-5 h-5 text-zap-light shrink-0 mt-0.5"></i>Agenda encaixada no seu horário</li>
-        <li class="flex gap-3"><i data-lucide="file-text" class="w-5 h-5 text-zap-light shrink-0 mt-0.5"></i>Orçamento sob medida para a quantidade de peças</li>
-        <li class="flex gap-3"><i data-lucide="repeat" class="w-5 h-5 text-zap-light shrink-0 mt-0.5"></i>Possibilidade de manutenção periódica</li>
+        <li class="flex gap-3"><svg class="lucide lucide-calendar-clock w-5 h-5 text-zap-light shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>Agenda encaixada no seu horário</li>
+        <li class="flex gap-3"><svg class="lucide lucide-file-text w-5 h-5 text-zap-light shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Orçamento sob medida para a quantidade de peças</li>
+        <li class="flex gap-3"><svg class="lucide lucide-repeat w-5 h-5 text-zap-light shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Possibilidade de manutenção periódica</li>
       </ul>
       <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20a%20minha%20empresa!" target="_blank" rel="noopener" class="btn-zap mt-9 px-8 py-4 text-base">
-        <i data-lucide="building-2" class="w-5 h-5"></i> ORÇAMENTO PARA EMPRESA
+        <svg class="lucide lucide-building-2 w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg> ORÇAMENTO PARA EMPRESA
       </a>
     </div>
 
     <div class="reveal grid grid-cols-2 sm:grid-cols-3 gap-4">
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="stethoscope" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Clínicas e Consultórios</p></div>
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="briefcase" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Escritórios</p></div>
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="bed-double" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Hotéis e Pousadas</p></div>
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="utensils-crossed" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Restaurantes</p></div>
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="hospital" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Hospitais</p></div>
-      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><i data-lucide="armchair" class="w-8 h-8 text-sky-300"></i><p class="mt-3 font-display font-extrabold text-lg leading-tight">Salas de Espera</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-stethoscope w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Clínicas e Consultórios</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-briefcase w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Escritórios</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-bed-double w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Hotéis e Pousadas</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-utensils-crossed w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Restaurantes</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-hospital w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Hospitais</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 hover:border-sky-400/50 transition"><svg class="lucide lucide-armchair w-8 h-8 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg><p class="mt-3 font-display font-extrabold text-lg leading-tight">Salas de Espera</p></div>
     </div>
   </div>
 </section>
@@ -608,25 +590,25 @@
     <ol class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
       <li class="reveal relative bg-brand-ice rounded-3xl p-7 border border-sky-100">
         <span class="font-display font-black text-6xl text-brand/20 absolute top-4 right-6">01</span>
-        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-zap text-white shadow-cta"><i data-lucide="message-circle-heart" class="w-7 h-7"></i></span>
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-zap text-white shadow-cta"><svg class="lucide lucide-message-circle-heart w-7 h-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7"/></svg></span>
         <h3 class="mt-5 text-xl font-extrabold text-navy">Mande um "Oi" no Zap</h3>
         <p class="mt-2 text-[15px]">Envie uma foto do estofado e já te passamos o valor.</p>
       </li>
       <li class="reveal relative bg-brand-ice rounded-3xl p-7 border border-sky-100">
         <span class="font-display font-black text-6xl text-brand/20 absolute top-4 right-6">02</span>
-        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><i data-lucide="calendar-check" class="w-7 h-7"></i></span>
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><svg class="lucide lucide-calendar-check w-7 h-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
         <h3 class="mt-5 text-xl font-extrabold text-navy">Combine o horário</h3>
         <p class="mt-2 text-[15px]">Você escolhe o melhor dia e hora, sem complicação.</p>
       </li>
       <li class="reveal relative bg-brand-ice rounded-3xl p-7 border border-sky-100">
         <span class="font-display font-black text-6xl text-brand/20 absolute top-4 right-6">03</span>
-        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><i data-lucide="wand-sparkles" class="w-7 h-7"></i></span>
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><svg class="lucide lucide-wand-sparkles w-7 h-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg></span>
         <h3 class="mt-5 text-xl font-extrabold text-navy">Mágica acontecendo</h3>
         <p class="mt-2 text-[15px]">Vamos até sua casa com nossa extratora profissional, sem fazer sujeira.</p>
       </li>
       <li class="reveal relative bg-brand-ice rounded-3xl p-7 border border-sky-100">
         <span class="font-display font-black text-6xl text-brand/20 absolute top-4 right-6">04</span>
-        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><i data-lucide="party-popper" class="w-7 h-7"></i></span>
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-brand text-white shadow-soft"><svg class="lucide lucide-party-popper w-7 h-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg></span>
         <h3 class="mt-5 text-xl font-extrabold text-navy">Só aproveitar!</h3>
         <p class="mt-2 text-[15px]">Em poucas horas está tudo seco, limpo e cheiroso.</p>
       </li>
@@ -634,7 +616,7 @@
 
     <div class="reveal mt-12 text-center">
       <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener" class="btn-zap px-9 py-4 text-base">
-        <i data-lucide="message-circle" class="w-5 h-5"></i> PEDIR MEU ORÇAMENTO
+        <svg class="lucide lucide-message-circle w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> PEDIR MEU ORÇAMENTO
       </a>
     </div>
   </div>
@@ -651,7 +633,7 @@
         <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1100&q=75" alt="Sala de estar limpa, iluminada e aconchegante" loading="lazy" class="w-full h-[380px] sm:h-[460px] object-cover">
       </div>
       <div class="absolute -bottom-5 right-4 sm:right-8 bg-white rounded-2xl shadow-xl px-5 py-3 flex items-center gap-3">
-        <i data-lucide="map-pin" class="w-6 h-6 text-brand"></i>
+        <svg class="lucide lucide-map-pin w-6 h-6 text-brand" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
         <span class="font-display font-extrabold text-navy leading-tight">Ribeirão Preto<br><span class="text-sm font-semibold text-slate-500">e região</span></span>
       </div>
     </div>
@@ -664,12 +646,12 @@
         <p>Por isso a gente trabalha com <strong class="text-navy">capricho de quem limpa a própria casa</strong>, chega no horário combinado e usa equipamentos profissionais de extração que tiram a sujeira lá do fundo do tecido. Você só abre a porta, e a gente cuida do resto.</p>
       </div>
       <div class="mt-7 grid grid-cols-3 gap-3 text-center">
-        <div class="bg-white rounded-2xl p-4 border border-sky-100"><i data-lucide="heart-handshake" class="w-7 h-7 mx-auto text-zap"></i><p class="mt-2 text-sm font-bold text-navy">Capricho</p></div>
-        <div class="bg-white rounded-2xl p-4 border border-sky-100"><i data-lucide="clock" class="w-7 h-7 mx-auto text-zap"></i><p class="mt-2 text-sm font-bold text-navy">Pontualidade</p></div>
-        <div class="bg-white rounded-2xl p-4 border border-sky-100"><i data-lucide="droplets" class="w-7 h-7 mx-auto text-zap"></i><p class="mt-2 text-sm font-bold text-navy">Equipamento pro</p></div>
+        <div class="bg-white rounded-2xl p-4 border border-sky-100"><svg class="lucide lucide-heart-handshake w-7 h-7 mx-auto text-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg><p class="mt-2 text-sm font-bold text-navy">Capricho</p></div>
+        <div class="bg-white rounded-2xl p-4 border border-sky-100"><svg class="lucide lucide-clock w-7 h-7 mx-auto text-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><p class="mt-2 text-sm font-bold text-navy">Pontualidade</p></div>
+        <div class="bg-white rounded-2xl p-4 border border-sky-100"><svg class="lucide lucide-droplets w-7 h-7 mx-auto text-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg><p class="mt-2 text-sm font-bold text-navy">Equipamento pro</p></div>
       </div>
       <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20a%20Lava%20Mais%20Service!" target="_blank" rel="noopener" class="btn-zap mt-8 px-8 py-4 text-base">
-        <i data-lucide="message-circle" class="w-5 h-5"></i> FALAR DIRETO COM A GENTE
+        <svg class="lucide lucide-message-circle w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> FALAR DIRETO COM A GENTE
       </a>
     </div>
   </div>
@@ -690,7 +672,7 @@
       <div class="faq-item reveal rounded-2xl border border-sky-100 bg-brand-ice/60 overflow-hidden">
         <button class="faq-btn w-full flex items-center justify-between gap-4 text-left p-5 sm:p-6" aria-expanded="false">
           <span class="font-display font-extrabold text-lg text-navy">Quanto tempo demora para secar?</span>
-          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><i data-lucide="plus" class="w-5 h-5"></i></span>
+          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><svg class="lucide lucide-plus w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
         </button>
         <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 sm:px-6 pb-6 leading-relaxed">De 4 a 6 horas em média, dependendo da ventilação do ambiente. Dica de amigo: deixa as janelas abertas que seca ainda mais rápido!</p></div></div>
       </div>
@@ -698,7 +680,7 @@
       <div class="faq-item reveal rounded-2xl border border-sky-100 bg-brand-ice/60 overflow-hidden">
         <button class="faq-btn w-full flex items-center justify-between gap-4 text-left p-5 sm:p-6" aria-expanded="false">
           <span class="font-display font-extrabold text-lg text-navy">Preciso tirar os móveis do lugar antes de vocês chegarem?</span>
-          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><i data-lucide="plus" class="w-5 h-5"></i></span>
+          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><svg class="lucide lucide-plus w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
         </button>
         <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 sm:px-6 pb-6 leading-relaxed">Não precisa se preocupar! A gente protege todo o piso e ambiente ao redor antes de começar.</p></div></div>
       </div>
@@ -706,7 +688,7 @@
       <div class="faq-item reveal rounded-2xl border border-sky-100 bg-brand-ice/60 overflow-hidden">
         <button class="faq-btn w-full flex items-center justify-between gap-4 text-left p-5 sm:p-6" aria-expanded="false">
           <span class="font-display font-extrabold text-lg text-navy">Os produtos fazem mal para crianças ou cachorros/gatos?</span>
-          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><i data-lucide="plus" class="w-5 h-5"></i></span>
+          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><svg class="lucide lucide-plus w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
         </button>
         <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 sm:px-6 pb-6 leading-relaxed">De jeito nenhum! Usamos produtos biodegradáveis, aprovados pela Anvisa e totalmente seguros para crianças e pets.</p></div></div>
       </div>
@@ -714,7 +696,7 @@
       <div class="faq-item reveal rounded-2xl border border-sky-100 bg-brand-ice/60 overflow-hidden">
         <button class="faq-btn w-full flex items-center justify-between gap-4 text-left p-5 sm:p-6" aria-expanded="false">
           <span class="font-display font-extrabold text-lg text-navy">Vocês atendem em qual região?</span>
-          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><i data-lucide="plus" class="w-5 h-5"></i></span>
+          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><svg class="lucide lucide-plus w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
         </button>
         <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 sm:px-6 pb-6 leading-relaxed">Atendemos em toda Ribeirão Preto e região diretamente na sua casa ou empresa.</p></div></div>
       </div>
@@ -722,7 +704,7 @@
       <div class="faq-item reveal rounded-2xl border border-sky-100 bg-brand-ice/60 overflow-hidden">
         <button class="faq-btn w-full flex items-center justify-between gap-4 text-left p-5 sm:p-6" aria-expanded="false">
           <span class="font-display font-extrabold text-lg text-navy">Sai qualquer tipo de mancha?</span>
-          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><i data-lucide="plus" class="w-5 h-5"></i></span>
+          <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-white text-brand shrink-0 border border-sky-100"><svg class="lucide lucide-plus w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
         </button>
         <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 sm:px-6 pb-6 leading-relaxed">Removemos a grande maioria das manchas orgânicas e do dia a dia. Manchas muito antigas que já tingiram o tecido são avaliadas na hora com total transparência.</p></div></div>
       </div>
@@ -733,7 +715,7 @@
       <h3 class="text-2xl sm:text-3xl font-black">Sofá sujo? Calma que a gente salva! 🦸</h3>
       <p class="mt-2 text-sky-50">Manda uma foto agora e receba seu orçamento sem compromisso.</p>
       <a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener" class="btn-zap mt-6 px-8 py-4 text-base">
-        <i data-lucide="message-circle" class="w-5 h-5"></i> QUERO MEU ORÇAMENTO
+        <svg class="lucide lucide-message-circle w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> QUERO MEU ORÇAMENTO
       </a>
     </div>
   </div>
@@ -769,8 +751,8 @@
     <div>
       <h4 class="text-white font-extrabold text-lg">Fale com a gente</h4>
       <ul class="mt-4 space-y-3 text-sm">
-        <li><a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener" class="flex items-center gap-3 hover:text-white transition"><span class="grid place-items-center w-9 h-9 rounded-full bg-zap text-white"><i data-lucide="phone" class="w-4 h-4"></i></span><span><span class="block text-xs text-slate-400">WhatsApp</span><span class="font-semibold text-white">(16) 99741-3197</span></span></a></li>
-        <li class="flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white"><i data-lucide="map-pin" class="w-4 h-4"></i></span><span><span class="block text-xs text-slate-400">Atendimento</span><span class="font-semibold text-white">Ribeirão Preto - SP e região</span></span></li>
+        <li><a href="https://wa.me/5516997413197?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento!" target="_blank" rel="noopener" class="flex items-center gap-3 hover:text-white transition"><span class="grid place-items-center w-9 h-9 rounded-full bg-zap text-white"><svg class="lucide lucide-phone w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="block text-xs text-slate-400">WhatsApp</span><span class="font-semibold text-white">(16) 99741-3197</span></span></a></li>
+        <li class="flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white"><svg class="lucide lucide-map-pin w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="block text-xs text-slate-400">Atendimento</span><span class="font-semibold text-white">Ribeirão Preto - SP e região</span></span></li>
       </ul>
     </div>
 
@@ -802,9 +784,6 @@
 </a>
 
 <script>
-  // Ícones
-  if (window.lucide) lucide.createIcons();
-
   // Ano atual no rodapé
   document.getElementById('ano').textContent = new Date().getFullYear();
 
