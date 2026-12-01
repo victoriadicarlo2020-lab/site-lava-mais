@@ -58,4 +58,4 @@ Os ícones são SVG da biblioteca [Lucide](https://lucide.dev), colados direto n
 ### Endereço do site
 
 As tags de compartilhamento (`og:url`, `og:image`) e o `canonical` no topo do `index.html` usam
-`https://victoriadicarlo2020-lab.github.io/site-lava-mais/`. Se o site for para um domínio próprio, troque esse endereço nesses 3 lugares.
+`https://lavamais.realliving.website/` (endereço oficial, hospedado na Hostinger). Se o domínio mudar, troque esse endereço nesses 3 lugares.
